@@ -295,7 +295,7 @@ class App:
    
                     #molten glass
                     elif pix == 8:
-                        if pyxel.rndi(0,5) == 0 and not self.grid[x][y+1] in (8,0):
+                        if pyxel.rndi(0,5) == 0 and not self.grid[x][y+1] in (8,0,22):
                             self.grid[x][y] = -18
                             break
                         ofset = (pyxel.rndi(0,1)*2)-1

@@ -1,33 +1,22 @@
-// 1. Setup the function that processes your post data when it arrives
-window.handleTumblrData = function(data) {
-  const container = document.getElementById('sidetext');
-  
-  if (!data || !data.posts || data.posts.length === 0) {
-    container.innerText = "No posts found with this tag.";
-    return;
-  }
+// Source - https://stackoverflow.com/a/4033310
+// Posted by Joan, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-11-26, License - CC BY-SA 4.0
 
-  // Grab the single most recent post returned from your blog
-  const latestPost = data.posts[0]; 
-  
-  // Render the post body layout text into your HTML container
-  container.innerHTML = latestPost['text-body'] || latestPost['body'] || latestPost['caption'] || "Empty post content.";
-};
-
-// 2. Build the script source URL using simple string pieces glued together
-function fetchLatestTaggedPost(blogName, tagName) {
-  const script = document.createElement('script');
-  
-  // Glue every individual part together explicitly to guarantee a correct layout path
-  const part1 = "https://" + blogName;
-  const part2 = "://";
-  const part3 = encodeURIComponent(tagName);
-  const part4 = "&num=1&callback=handleTumblrData";
-  
-  script.src = part1 + part2 + part3 + part4;
-  
-  document.body.appendChild(script);
+function httpGet(theUrl) {
+    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(theUrl);
+    var xmlHttp = new XMLHttpRequest();
+    xmlHttp.open("GET", proxyUrl, false);
+    xmlHttp.send(null);
+    return xmlHttp.responseText;
 }
 
-// 3. Fire the request with your username and your tag
-fetchLatestTaggedPost('shrimpliquid', 'wordslopoftheyear');
+// console.log()
+const regexp = new RegExp('<div class="k31gt"><p>(.*?)</p></div>', "g");
+const str = httpGet("https://www.tumblr.com/search/%23wordslopoftheyear/recent?src=recent_search");
+
+const array = [...str.match(regexp)];
+console.log("goo")
+array[0] = array[0].replace("&quot;",'"').replace("&#x27;","'").replace('<div class="k31gt"><p>',"").replace('</p></div>',"");
+
+
+console.log(array[0]);
