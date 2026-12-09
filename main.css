@@ -118,7 +118,7 @@ body{
 }
 .title{
     background-image: url('main/title.png');
-    filter: drop-shadow(0.3vw 0.3vw 0 #6D99FB);
+    filter: drop-shadow(0.25vw 0.25vw 0 #6D99FB);
     background-size:contain;
     background-repeat: no-repeat;
     background-position: center;
