@@ -13,6 +13,7 @@ oilfall.remove(15)
 oilfall.remove(3)
 grapefall = list(fall)
 grapefall.remove(3)
+mudfall = list(fall)
 
 base = []
 
@@ -35,6 +36,7 @@ elements = {0:"air",
             20:"smoke",
             21:"gunpowder",
             22:"lava",
+            23:"dirt",
             }
 
 elearry = []
@@ -72,6 +74,8 @@ class App:
         pyxel.colors.append(0x252525)
         pyxel.colors.append(0x795F4D)
         pyxel.colors.append(0xdf3a3f)
+        pyxel.colors.append(0x843612)
+        pyxel.colors.append(0x441602)
         pyxel.init(size+5, size+5,fps=60)
         pyxel.screen_mode(1)
         pyxel.run(self.update, self.draw)
@@ -393,6 +397,33 @@ class App:
                         if (X,Y) != (x,y):
                             self.grid[x][y] = self.grid[X][Y]
                             self.grid[X][Y] = -22
+                    #dirt
+                    elif pix == 23:
+                        for i in range(3):
+                            ofset = ((i+1)%3)-1
+                            if (self.grid[x+ofset][y-1] == 3):
+                                self.grid[x][y] = -24
+                                self.grid[x+ofset][y-1] = 0
+                            if (self.grid[x+ofset][y+1] in fall) and 0 < x+ofset < size-1 and y < size-2:
+                                self.grid[x][y] = self.grid[x+ofset][y+1]
+                                self.grid[x+ofset][y+1] = -23
+                                break
+                    elif pix == 24:
+                        ofset = (pyxel.rndi(0,1)*2)-1
+                        X = x
+                        Y = y
+                        mudfallt = list(mudfall)
+                        if pyxel.rndi(0,10) == 2:
+                            mudfallt.append(23)
+                        if abs(self.grid[X+ofset][Y]) in mudfallt and 0 < X+ofset < size-1:
+                            X+=ofset
+                        if abs(self.grid[X][Y+1]) in mudfallt  and Y < size-2:
+                            Y+=1
+   
+                        if (X,Y) != (x,y):
+                            self.grid[x][y] = self.grid[X][Y]
+                            self.grid[X][Y] = -24
+                
                                         
                 
 
