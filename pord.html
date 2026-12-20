@@ -1,0 +1,40 @@
+<script>
+
+  // Source - https://stackoverflow.com/a/38375445
+// Posted by Rounin, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-20, License - CC BY-SA 3.0
+
+window.scroll(1800,1800);
+
+function resetWindow() {
+
+    if (window.pageXOffset < 900) {
+    window.scrollBy(900,0);
+    }
+
+    if (window.pageXOffset > 2700) {
+    window.scrollBy(-900,0);
+    }
+
+    if (window.pageYOffset < 900) {
+    window.scrollBy(0,900);
+    }
+
+    if (window.pageYOffset > 2700) {
+    window.scrollBy(0,-900);
+    }
+}
+
+window.addEventListener('scroll',resetWindow,false);
+</script>
+<body>
+</body>
+<style>
+body {
+width: 3600px;
+height: 3600px;
+background-image: url('pord.png');
+background-size: 300px 300px;
+background-repeat: repeat;
+}
+</style>
