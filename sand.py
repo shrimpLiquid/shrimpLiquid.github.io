@@ -34,6 +34,9 @@ elements = {0:"air",
             4:"wood",
             9:"fire",
             13:"metal",
+            14:"hot metal",
+            8:"molten glass",
+            18:"glass",
             11:"goop",
             12:"stone",
             15:"oil",
@@ -50,7 +53,7 @@ elements = {0:"air",
 
 elearry = []
 for e in elements:
-    if e not in [20,24,26]:
+    if e not in [20,26,8,24,14,18]:
         elearry.append(e)
 
 explosionsize = 10
@@ -72,6 +75,12 @@ class App:
         self.bs = 0
         self.smooth = False
         self.ball = True
+
+        # for X in range(size):
+        #     for Y in range(size):
+        #         if 3 < Y < size-3 and 3 < X < size-3:
+        #             self.grid[X][Y] = elearry[pyxel.rndi(0,len(elearry)-1)]
+
         pyxel.colors[14] = 0xA09595
         pyxel.colors[12] = 0x505050
         pyxel.colors[15] = 0xbc8c03
@@ -124,7 +133,7 @@ class App:
             self.e = 0
         if pyxel.btn(pyxel.KEY_1):
             self.e = 10
-        if pyxel.btn(pyxel.KEY_2):
+        if pyxel.btnp(pyxel.KEY_2):
             self.e = 3
         if pyxel.btn(pyxel.KEY_3):
             self.e = 4
@@ -146,6 +155,9 @@ class App:
             self.e = 21
         if pyxel.btn(pyxel.KEY_E):
             self.e = 22
+        if pyxel.btnp(pyxel.KEY_C):
+            pyxel.resize(pyxel.width,size+25)
+            elearry.extend([20,24,26,8,14,18])
 
         xs = range(size) if pyxel.frame_count % 2 == 0 else range(size - 1, -1, -1)
         for x in xs:
