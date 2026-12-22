@@ -94,7 +94,7 @@ class App:
         pyxel.colors.append(0xdf3a3f)
         pyxel.colors.append(0x843612)
         pyxel.colors.append(0x441602)
-        pyxel.colors.append(0xffc7ce)
+        pyxel.colors.append(0xF7B0A4)
         pyxel.colors.append(0x41bcb4)
         pyxel.init(size+5, size+5,fps=60)
         pyxel.screen_mode(1)
@@ -156,7 +156,7 @@ class App:
         if pyxel.btn(pyxel.KEY_E):
             self.e = 22
         if pyxel.btnp(pyxel.KEY_C):
-            pyxel.resize(pyxel.width,size+25)
+            pyxel.resize(pyxel.width,size+30)
             elearry.extend([20,24,26,8,14,18])
 
         xs = range(size) if pyxel.frame_count % 2 == 0 else range(size - 1, -1, -1)
@@ -195,46 +195,53 @@ class App:
                             self.grid[x][y] = self.grid[X][Y]
                             self.grid[X][Y] = -3
 
-                        if Y + 1 < size and self.grid[X][Y + 1] == 14:
-                            self.grid[X][Y] = -6
-   
+                        if self.grid[X][Y + 1] == 14:
+                            for i in range(abs(y-size)-1):
+                                if self.grid[X][Y-i] == 0:
+                                    self.grid[X][Y-i] = -6
+                                    self.grid[X][Y] = 0
+                                    self.grid[X][Y + 1] = 13
+                                    break
                     #FIRE
                     elif pix == 9:
                         X = x
                         Y = y
-                        for I in range(2):
-                            i = (I*2)-1
-                            if abs(self.grid[pyxel.clamp(X+i,1,size-1)][Y]) == 4:
-                                self.grid[X+i][Y] = -17
-                            if abs(self.grid[pyxel.clamp(X+i,1,size-1)][Y]) == 15:
-                                self.grid[X+i][Y] = -9
-                            if abs(self.grid[pyxel.clamp(X+i,1,size-1)][Y]) == 21:
-                                self.grid[X+i][Y] = 121
-                        for I in range(2):
-                            i = (I*2)-1
-                            if abs(self.grid[X][pyxel.clamp(Y+i,1,size-2)]) == 4:
-                                self.grid[X][Y+i] = -17
-                            if abs(self.grid[X][pyxel.clamp(Y+i,1,size-2)]) == 15:
-                                self.grid[X][Y+i] = -9
-                            if abs(self.grid[X][pyxel.clamp(Y+i,1,size-2)]) == 21:
-                                self.grid[X][Y+i] = 121
-   
-                        ofset = (pyxel.rndi(0,1)*2)-1
-                        if self.grid[X+ofset][Y] in (0,9) and 0 < X+ofset < size-1:
-                            X+=ofset
-                        above = self.grid[X][Y-1]
-                        if above in (0,9):
-                            Y -= 1
-                        else:
-                            if above == 13:
-                                self.grid[X][Y-1] = 14
+                        if pyxel.rndi(0,5) == 2:
                             self.grid[x][y] = 0
-                            break
-                        if Y-1 < 1:
-                            self.grid[x][y] = 0
-                        elif (X,Y) != (x,y):
-                            self.grid[x][y] = 0
-                            self.grid[X][Y] = -pix
+                        else:    
+                            for I in range(2):
+                                i = (I*2)-1
+                                if abs(self.grid[pyxel.clamp(X+i,1,size-1)][Y]) == 4:
+                                    self.grid[X+i][Y] = -17
+                                if abs(self.grid[pyxel.clamp(X+i,1,size-1)][Y]) == 15:
+                                    self.grid[X+i][Y] = -9
+                                if abs(self.grid[pyxel.clamp(X+i,1,size-1)][Y]) == 21:
+                                    self.grid[X+i][Y] = 121
+                            for I in range(2):
+                                i = (I*2)-1
+                                if abs(self.grid[X][pyxel.clamp(Y+i,1,size-2)]) == 4:
+                                    self.grid[X][Y+i] = -17
+                                if abs(self.grid[X][pyxel.clamp(Y+i,1,size-2)]) == 15:
+                                    self.grid[X][Y+i] = -9
+                                if abs(self.grid[X][pyxel.clamp(Y+i,1,size-2)]) == 21:
+                                    self.grid[X][Y+i] = 121
+    
+                            ofset = (pyxel.rndi(0,1)*2)-1
+                            if self.grid[X+ofset][Y] in (0,9) and 0 < X+ofset < size-1:
+                                X+=ofset
+                            above = self.grid[X][Y-1]
+                            if above in (0,9):
+                                Y -= 1
+                            else:
+                                if above == 13:
+                                    self.grid[X][Y-1] = 14
+                                self.grid[x][y] = 0
+                                # break
+                            if Y-1 < 1:
+                                self.grid[x][y] = 0
+                            elif (X,Y) != (x,y):
+                                self.grid[x][y] = 0
+                                self.grid[X][Y] = -pix
    
                     #wood
                     elif pix ==  17 and pyxel.rndi(0,10) == 0:
@@ -246,11 +253,10 @@ class App:
                     elif pix ==  13:
                         if abs(self.grid[x][y+1]) == 14:
                             self.grid[x][y] = 14
-                    elif pix ==  14:
-                        if pyxel.rndi(0,2) == 0:
+                            self.grid[x][y+1] = 13
+                    elif pix == 14:
+                        if abs(self.grid[x][y-1]) != 13:
                             self.grid[x][y] = 13
-                        if self.grid[x][y-1] == 18:
-                            self.grid[x][y-1] = -8
 
                     #steam
                     elif pix ==  6:
@@ -479,8 +485,13 @@ class App:
                                 break
                         if abs(self.grid[X][Y+1]) in brinefall  and Y < size-2:
                             Y+=1
-                        if Y + 1 < size and self.grid[X][Y + 1] == 14:
-                            self.grid[X][Y] = -6
+                        if self.grid[X][Y + 1] == 14:
+                            for i in range(abs(y-size)-1):
+                                if self.grid[X][Y-i] == 0:
+                                    self.grid[X][Y-i] = -6
+                                    self.grid[X][Y] = 25
+                                    self.grid[X][Y + 1] = 13
+                                    break
    
                         if (X,Y) != (x,y):
                             self.grid[x][y] = self.grid[X][Y]
